@@ -1,0 +1,98 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace moto_boios
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            double[] faturamento = new double[10];
+            int opcao;
+
+            do
+            {
+                Console.WriteLine("\n=== GERENCIAMENTO DE FATURAMENTO - MOTOBOYS ===");
+                Console.WriteLine("0 - Finalizar o dia");
+                Console.WriteLine("1 - Informar valor de entrega");
+                Console.WriteLine("2 - Listar faturamentos");
+                Console.WriteLine("3 - Listar comissões");
+                Console.WriteLine("4 - Motoboy destaque");
+                Console.Write("Opçãao: ");
+
+                if (!int.TryParse(Console.ReadLine(), out opcao))
+                {
+                    Console.WriteLine("Opção inválida. Tente novamente.");
+                    continue;
+                }
+
+                switch (opcao)
+                {
+                    case 0:
+                        Console.WriteLine("\nDia finalizado. Até amanha!");
+                        break;
+
+                    case 1:
+                        Console.Write("Número do motoboy (1 a 10): ");
+                        if (!int.TryParse(Console.ReadLine(), out int numMoto) || numMoto < 1 || numMoto > 10)
+                        {
+                            Console.WriteLine("Número inválido. Informe um valor entre 1 e 10.");
+                            break;
+                        }
+
+                        Console.Write("Valor da entrega: R$ ");
+                        if (!double.TryParse(Console.ReadLine(), out double valor) || valor < 0)
+                        {
+                            Console.WriteLine("Valor inválido. Informe um valor positivo.");
+                            break;
+                        }
+
+                        faturamento[numMoto - 1] += valor;
+                        Console.WriteLine($"Entrega de R$ {valor:F2} registrada para o Moto {numMoto}.");
+                        break;
+
+                    case 2:
+                        Console.WriteLine("\n--- Faturamento por Motoboy ---");
+                        double totalFaturamento = 0;
+                        for (int i = 0; i < faturamento.Length; i++)
+                        {
+                            Console.WriteLine($"Moto: {i + 1} - R$ {faturamento[i]:F2}");
+                            totalFaturamento += faturamento[i];
+                        }
+                        Console.WriteLine($"Total: R$ {totalFaturamento:F2}");
+                        break;
+
+                    case 3:
+                        Console.WriteLine("\n--- Comissões por Motoboy ---");
+                        double totalComissoes = 0;
+                        for (int i = 0; i < faturamento.Length; i++)
+                        {
+                            double comissao = faturamento[i] * 0.10;
+                            Console.WriteLine($"Moto: {i + 1} - Comissão: R$ {comissao:F2}");
+                            totalComissoes += comissao;
+                        }
+                        Console.WriteLine($"Total de comissões: R$ {totalComissoes:F2}");
+                        break;
+
+                    case 4:
+                        int indiceMaior = 0;
+                        for (int i = 1; i < faturamento.Length; i++)
+                        {
+                            if (faturamento[i] > faturamento[indiceMaior])
+                                indiceMaior = i;
+                        }
+                        Console.WriteLine($"\nMoto que mais faturou: {indiceMaior + 1} - R$ {faturamento[indiceMaior]:F2}");
+                        break;
+
+                    default:
+                        Console.WriteLine("Opção inválida. Escolha entre 0 e 4.");
+                        break;
+                }
+
+            } while (opcao != 0);
+        }
+    }
+}
